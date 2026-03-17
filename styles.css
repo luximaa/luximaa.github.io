@@ -1,18 +1,21 @@
 :root {
-  --bg-top: #f8f4ec;
-  --bg-bottom: #ece3d7;
-  --surface: rgba(255, 252, 247, 0.82);
-  --surface-strong: rgba(255, 254, 250, 0.94);
-  --line: rgba(24, 33, 29, 0.08);
-  --text: #17221d;
-  --muted: #69726a;
-  --shadow: 0 24px 70px rgba(52, 44, 33, 0.12);
-  --cheap: #2d8b67;
-  --mid: #c8923b;
-  --high: #d35f3f;
-  --cheap-soft: rgba(45, 139, 103, 0.14);
-  --mid-soft: rgba(200, 146, 59, 0.16);
-  --high-soft: rgba(211, 95, 63, 0.16);
+  --bg-top: #030303;
+  --bg-bottom: #090909;
+  --surface: rgba(11, 11, 13, 0.92);
+  --surface-strong: rgba(17, 17, 19, 0.98);
+  --line: rgba(78, 121, 255, 0.2);
+  --line-strong: rgba(78, 121, 255, 0.46);
+  --text: #f4f7ff;
+  --muted: #98a1bb;
+  --accent: #4b7cff;
+  --accent-soft: rgba(75, 124, 255, 0.16);
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.52);
+  --cheap: #39d98a;
+  --mid: #ffbf52;
+  --high: #ff7a7a;
+  --cheap-soft: rgba(57, 217, 138, 0.16);
+  --mid-soft: rgba(255, 191, 82, 0.16);
+  --high-soft: rgba(255, 122, 122, 0.16);
 }
 
 * {
@@ -20,37 +23,50 @@
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
+  overflow-x: hidden;
   font-family: "Manrope", system-ui, sans-serif;
   color: var(--text);
-  background:
-    radial-gradient(circle at top left, rgba(45, 139, 103, 0.18), transparent 24%),
-    radial-gradient(circle at top right, rgba(200, 146, 59, 0.18), transparent 22%),
-    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
 }
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
-  opacity: 0.45;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 100%);
+  opacity: 0.22;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1.6px
+  );
+  background-size: 40px 40px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 100%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.03), transparent 60%);
 }
 
 .app-shell {
+  position: relative;
+  z-index: 1;
   width: min(100%, 30rem);
   margin: 0 auto;
-  padding: 1.25rem 1rem 2.25rem;
+  padding: 1.35rem 1rem 2.25rem;
 }
 
 .view-switch {
@@ -78,8 +94,11 @@ body::before {
   font: inherit;
   font-weight: 800;
   color: var(--text);
-  background: rgba(255, 252, 247, 0.76);
-  box-shadow: var(--shadow);
+  background: linear-gradient(180deg, rgba(18, 18, 20, 0.98), rgba(10, 10, 12, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 10px 30px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(16px);
   cursor: pointer;
   transition:
     transform 160ms ease,
@@ -92,17 +111,20 @@ body::before {
 .view-button:focus-visible,
 .city-button:hover,
 .city-button:focus-visible {
-  border-color: rgba(24, 33, 29, 0.16);
-  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--line-strong);
+  background: linear-gradient(180deg, rgba(21, 21, 24, 0.98), rgba(12, 12, 14, 0.96));
   transform: translateY(-1px);
 }
 
 .view-button.is-active,
 .city-button.is-active {
-  border-color: rgba(24, 33, 29, 0.18);
-  background:
-    linear-gradient(180deg, rgba(255, 253, 248, 0.98), rgba(252, 247, 239, 0.94));
-  box-shadow: 0 18px 38px rgba(52, 44, 33, 0.12);
+  color: var(--accent);
+  border-color: var(--line-strong);
+  background: linear-gradient(180deg, rgba(19, 19, 22, 0.98), rgba(11, 11, 13, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 0 1px rgba(75, 124, 255, 0.1),
+    0 18px 38px rgba(0, 0, 0, 0.28);
 }
 
 .panel {
@@ -112,21 +134,19 @@ body::before {
   border-radius: 1.15rem;
   background: var(--surface);
   backdrop-filter: blur(18px);
-  box-shadow: var(--shadow);
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 0 0 1px rgba(75, 124, 255, 0.06);
 }
 
 .hero-panel {
   padding: 1.2rem;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.8), transparent 32%),
-    linear-gradient(180deg, rgba(255, 253, 248, 0.97), rgba(252, 247, 239, 0.92));
+  background: linear-gradient(180deg, rgba(14, 14, 16, 0.98), rgba(8, 8, 10, 0.95));
 }
 
 .temperature-panel {
-  background:
-    radial-gradient(circle at 0% 0%, rgba(200, 146, 59, 0.18), transparent 34%),
-    radial-gradient(circle at 100% 100%, rgba(45, 139, 103, 0.16), transparent 34%),
-    linear-gradient(180deg, rgba(255, 253, 248, 0.97), rgba(252, 247, 239, 0.92));
+  background: linear-gradient(180deg, rgba(14, 14, 16, 0.98), rgba(8, 8, 10, 0.95));
 }
 
 .hero-panel::after {
@@ -137,7 +157,8 @@ body::before {
   width: 10rem;
   height: 10rem;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(45, 139, 103, 0.11), transparent 68%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.04), transparent 68%);
+  filter: blur(10px);
 }
 
 .section-head,
@@ -197,6 +218,8 @@ body::before {
   font-size: clamp(2.7rem, 11vw, 4.2rem);
   line-height: 0.95;
   letter-spacing: -0.06em;
+  color: var(--accent);
+  text-shadow: 0 0 30px rgba(75, 124, 255, 0.18);
 }
 
 .level-pill {
@@ -211,7 +234,8 @@ body::before {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--text);
-  background: rgba(24, 33, 29, 0.08);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .level-pill[data-level="cheap"] {
@@ -220,7 +244,7 @@ body::before {
 }
 
 .level-pill[data-level="mid"] {
-  color: #9d6818;
+  color: var(--mid);
   background: var(--mid-soft);
 }
 
@@ -231,7 +255,8 @@ body::before {
 
 .neutral-pill {
   color: var(--text);
-  background: rgba(24, 33, 29, 0.08);
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .hero-slot,
@@ -256,9 +281,10 @@ body::before {
 .summary-card {
   flex: 1;
   padding: 0.95rem 0.85rem;
-  border: 1px solid rgba(24, 33, 29, 0.06);
+  border: 1px solid rgba(92, 126, 255, 0.14);
   border-radius: 0.9rem;
-  background: rgba(255, 255, 255, 0.58);
+  background: linear-gradient(180deg, rgba(18, 18, 20, 0.96), rgba(11, 11, 13, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
 .summary-label,
@@ -278,6 +304,7 @@ body::before {
   font-family: "Space Grotesk", sans-serif;
   font-size: 1.08rem;
   line-height: 1.2;
+  color: var(--accent);
 }
 
 .schedule-panel {
@@ -297,7 +324,6 @@ body::before {
   padding-block: 0.72rem;
   font-size: 0.88rem;
   line-height: 1.2;
-  box-shadow: none;
 }
 
 .day-title {
@@ -306,6 +332,7 @@ body::before {
   font-size: 1.6rem;
   line-height: 1.08;
   letter-spacing: -0.04em;
+  color: var(--accent);
 }
 
 .status-message {
@@ -335,9 +362,10 @@ body::before {
   align-items: center;
   gap: 0.85rem;
   padding: 0.95rem 0.95rem 0.9rem;
-  border: 1px solid rgba(24, 33, 29, 0.06);
+  border: 1px solid rgba(92, 126, 255, 0.12);
   border-radius: 0.9rem;
-  background: var(--surface-strong);
+  background: linear-gradient(180deg, rgba(18, 18, 20, 0.98), rgba(11, 11, 13, 0.95));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
@@ -350,28 +378,31 @@ body::before {
   height: 0.72rem;
   flex: 0 0 0.72rem;
   border-radius: 999px;
-  background: rgba(24, 33, 29, 0.16);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .price-row[data-level="cheap"]::before {
   background: var(--cheap);
-  box-shadow: 0 0 0 0.3rem rgba(45, 139, 103, 0.12);
+  box-shadow: 0 0 0 0.3rem rgba(57, 217, 138, 0.12);
 }
 
 .price-row[data-level="mid"]::before {
   background: var(--mid);
-  box-shadow: 0 0 0 0.3rem rgba(200, 146, 59, 0.12);
+  box-shadow: 0 0 0 0.3rem rgba(255, 191, 82, 0.12);
 }
 
 .price-row[data-level="high"]::before {
   background: var(--high);
-  box-shadow: 0 0 0 0.3rem rgba(211, 95, 63, 0.12);
+  box-shadow: 0 0 0 0.3rem rgba(255, 122, 122, 0.12);
 }
 
 .price-row.is-current {
   transform: translateY(-1px);
-  border-color: rgba(24, 33, 29, 0.14);
-  box-shadow: 0 16px 34px rgba(52, 44, 33, 0.12);
+  border-color: rgba(92, 126, 255, 0.34);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(75, 124, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
 .row-copy {
@@ -401,8 +432,9 @@ body::before {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
-  background: rgba(24, 33, 29, 0.06);
+  color: var(--accent);
+  border: 1px solid rgba(92, 126, 255, 0.16);
+  background: var(--accent-soft);
   white-space: nowrap;
 }
 
@@ -412,7 +444,7 @@ body::before {
   height: 0.35rem;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(24, 33, 29, 0.08);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .row-bar > span {
@@ -422,15 +454,15 @@ body::before {
 }
 
 .price-row[data-level="cheap"] .row-bar > span {
-  background: linear-gradient(90deg, rgba(45, 139, 103, 0.55), var(--cheap));
+  background: linear-gradient(90deg, rgba(57, 217, 138, 0.4), var(--cheap));
 }
 
 .price-row[data-level="mid"] .row-bar > span {
-  background: linear-gradient(90deg, rgba(200, 146, 59, 0.48), var(--mid));
+  background: linear-gradient(90deg, rgba(255, 191, 82, 0.38), var(--mid));
 }
 
 .price-row[data-level="high"] .row-bar > span {
-  background: linear-gradient(90deg, rgba(211, 95, 63, 0.45), var(--high));
+  background: linear-gradient(90deg, rgba(255, 122, 122, 0.38), var(--high));
 }
 
 .row-price {
@@ -445,7 +477,7 @@ body::before {
 }
 
 .row-price.is-mid {
-  color: #9d6818;
+  color: var(--mid);
 }
 
 .row-price.is-high {
@@ -465,7 +497,7 @@ body::before {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.55),
+    rgba(75, 124, 255, 0.22),
     transparent
   );
   animation: shimmer 1.3s infinite;
@@ -473,7 +505,7 @@ body::before {
 
 .skeleton-line {
   border-radius: 999px;
-  background: rgba(24, 33, 29, 0.08);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .skeleton-line.short {
