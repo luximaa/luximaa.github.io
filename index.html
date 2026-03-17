@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Consulta el precio de la luz de hoy en España con el tramo actual destacado para móvil."
+    />
+    <meta name="theme-color" content="#f4efe7" />
+    <title>Luz Hoy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav class="view-switch" aria-label="Selecciona una vista">
+        <button
+          class="view-button is-active"
+          id="view-lux"
+          type="button"
+          data-view-trigger="lux"
+          aria-pressed="true"
+        >
+          Luz
+        </button>
+        <button
+          class="view-button"
+          id="view-temperature"
+          type="button"
+          data-view-trigger="temperature"
+          aria-pressed="false"
+        >
+          Temperatura
+        </button>
+      </nav>
+
+      <section class="view-stack is-active" data-view-panel="lux">
+        <section class="panel hero-panel">
+          <div class="hero-copy">
+            <p class="hero-kicker">Ahora mismo pagas</p>
+            <div class="hero-reading">
+              <strong class="hero-price" id="current-price">--</strong>
+              <span class="level-pill" id="current-level">Cargando</span>
+            </div>
+            <p class="hero-slot" id="current-slot">Buscando el tramo actual...</p>
+            <p class="hero-next" id="current-next"></p>
+          </div>
+
+          <div class="summary-grid">
+            <article class="summary-card">
+              <span class="summary-label">Más barata</span>
+              <strong class="summary-value" id="cheapest-price">--</strong>
+              <small class="summary-meta" id="cheapest-slot">--</small>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Media</span>
+              <strong class="summary-value" id="average-price">--</strong>
+              <small class="summary-meta">€/kWh</small>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Más cara</span>
+              <strong class="summary-value" id="priciest-price">--</strong>
+              <small class="summary-meta" id="priciest-slot">--</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel schedule-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Hoy en España</p>
+              <h1 class="day-title" id="day-title">Cargando precios...</h1>
+            </div>
+            <p class="updated-at" id="updated-at">Sin actualizar</p>
+          </div>
+
+          <p class="status-message" id="status-message" aria-live="polite"></p>
+
+          <ul class="price-list" id="price-list" aria-label="Precio de la luz por hora"></ul>
+        </section>
+      </section>
+
+      <section class="view-stack" data-view-panel="temperature" hidden>
+        <section class="panel hero-panel temperature-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Temperatura actual</p>
+              <h2 class="day-title" id="weather-city-title">Madrid</h2>
+            </div>
+            <p class="updated-at" id="weather-updated-at">Sin actualizar</p>
+          </div>
+
+          <div class="city-switch" aria-label="Selecciona una ciudad">
+            <button
+              class="city-button is-active"
+              type="button"
+              data-city-trigger="madrid"
+              aria-pressed="true"
+            >
+              Madrid
+            </button>
+            <button
+              class="city-button"
+              type="button"
+              data-city-trigger="valencia"
+              aria-pressed="false"
+            >
+              Valencia
+            </button>
+            <button
+              class="city-button"
+              type="button"
+              data-city-trigger="los-angeles-de-san-rafael"
+              aria-pressed="false"
+            >
+              Los Ángeles de San Rafael
+            </button>
+          </div>
+
+          <p class="status-message" id="weather-status-message" aria-live="polite"></p>
+
+          <div class="hero-copy temperature-copy">
+            <p class="hero-kicker">Ahora mismo tienes</p>
+            <div class="hero-reading">
+              <strong class="hero-price" id="weather-current-temperature">--</strong>
+              <span class="level-pill neutral-pill" id="weather-condition">Cargando</span>
+            </div>
+            <p class="hero-slot" id="weather-feels-like">Consultando la temperatura...</p>
+            <p class="hero-next" id="weather-range"></p>
+          </div>
+
+          <div class="summary-grid">
+            <article class="summary-card">
+              <span class="summary-label">Max hoy</span>
+              <strong class="summary-value" id="weather-max-temperature">--</strong>
+              <small class="summary-meta">Temperatura máxima</small>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Min hoy</span>
+              <strong class="summary-value" id="weather-min-temperature">--</strong>
+              <small class="summary-meta">Temperatura mínima</small>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Viento</span>
+              <strong class="summary-value" id="weather-wind-speed">--</strong>
+              <small class="summary-meta">km/h</small>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
